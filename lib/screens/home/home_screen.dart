@@ -159,7 +159,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       return ArticleCard(
                         article: article,
                         isFavorite: isFavorite,
-                        onTap: () => context.go('${AppRoutes.articleDetail}?id=${article.id}'),
+                        onTap: () => context.go('/article/${article.id}'),
                         onFavoriteTap: () => articleController.toggleFavorite(
                           article.id,
                           authController.currentUser.value?.id ?? '',

@@ -250,9 +250,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
                             '${(chapter.content.length / 1000).ceil()} min de leitura',
                           ),
                           trailing: const Icon(Icons.arrow_forward),
-                          onTap: () => context.go(
-                            '${AppRoutes.reader}?id=${widget.articleId}&chapter=${chapter.order}',
-                          ),
+                          onTap: () => context.go('/read/${widget.articleId}/${chapter.order}'),
                         ),
                       );
                     }).toList(),
@@ -264,9 +262,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
                       Expanded(
                         child: ElevatedButton(
                           onPressed: article.chapters.isNotEmpty
-                              ? () => context.go(
-                                    '${AppRoutes.reader}?id=${widget.articleId}&chapter=1',
-                                  )
+                              ? () => context.go('/read/${widget.articleId}/1')
                               : null,
                           style: ElevatedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 12),

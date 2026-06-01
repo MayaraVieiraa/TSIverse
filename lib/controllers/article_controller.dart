@@ -152,7 +152,7 @@ class ArticleController extends GetxController {
     } catch (e) {
       Get.snackbar(
         'Erro',
-        'Não foi possível publicar o artigo. Tente novamente.',
+        'Não foi possível publicar o artigo. Tente novamente. ${e.toString()}',
         snackPosition: SnackPosition.BOTTOM,
       );
       return false;
