@@ -96,11 +96,10 @@ class MyApp extends StatelessWidget {
           },
         ),
         GoRoute(
-          path: '/reader',
+          path: '/read/:id/:chapter',
           builder: (context, state) {
-            final articleId = state.uri.queryParameters['id'] ?? '';
-            final chapter =
-                int.tryParse(state.uri.queryParameters['chapter'] ?? '1') ?? 1;
+            final articleId = state.pathParameters['id']!;
+            final chapter = int.parse(state.pathParameters['chapter']!);
             return ReaderScreen(articleId: articleId, chapter: chapter);
           },
         ),
